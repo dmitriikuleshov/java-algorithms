@@ -69,4 +69,12 @@ public class SortUtilTest {
         SortUtil.insertionBinarySort(arr);
         assertArrayEquals(expected, arr);
     }
+
+    @ParameterizedTest
+    @MethodSource("sortTestData")
+    public <T extends Comparable<T>> void testCycleSort(T[] input, T[] expected) {
+        T[] arr = input.clone(); // Clone to avoid modifying original test data
+        SortUtil.cycleSort(arr);
+        assertArrayEquals(expected, arr);
+    }
 }

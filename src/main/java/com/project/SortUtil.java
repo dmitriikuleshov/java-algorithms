@@ -11,8 +11,7 @@ public class SortUtil {
     public static <T extends Comparable<T>> int binarySearch(T[] arr, T target) {
         if (arr == null || target == null) return -1;
 
-        int left = 0;
-        int right = arr.length - 1;
+        int left = 0, right = arr.length - 1;
 
         while (left <= right) {
             int mid = left + (right - left) / 2;
@@ -52,8 +51,7 @@ public class SortUtil {
     public static <T extends Comparable<T>> void shakerSort(T[] arr) {
         if (arr == null || arr.length <= 1) return;
 
-        int left = 0;
-        int right = arr.length - 1;
+        int left = 0, right = arr.length - 1;
         boolean swapped = true;
 
         while (left <= right && swapped) {
@@ -89,9 +87,8 @@ public class SortUtil {
             int minIndex = i;
 
             for (int j = i + 1; j < n; j++) {
-                if (arr[j].compareTo(arr[minIndex]) < 0) {
+                if (arr[j].compareTo(arr[minIndex]) < 0)
                     minIndex = j;
-                }
             }
 
             if (minIndex != i)
@@ -102,18 +99,14 @@ public class SortUtil {
     public static <T extends Comparable<T>> void selectionOptimizedSort(T[] arr) {
         if (arr == null || arr.length <= 1) return;
 
-        int left = 0;
-        int right = arr.length - 1;
+        int left = 0, right = arr.length - 1;
 
         while (left < right) {
-            int minIndex = left;
-            int maxIndex = right;
+            int minIndex = left, maxIndex = right;
 
             for (int i = left; i <= right; i++) {
-                if (arr[i].compareTo(arr[minIndex]) < 0)
-                    minIndex = i;
-                if (arr[i].compareTo(arr[maxIndex]) > 0)
-                    maxIndex = i;
+                if (arr[i].compareTo(arr[minIndex]) < 0) minIndex = i;
+                if (arr[i].compareTo(arr[maxIndex]) > 0) maxIndex = i;
             }
 
             if (minIndex != left) {
@@ -158,9 +151,7 @@ public class SortUtil {
             T key = arr[i];
 
 
-            int left = 0;
-            int right = i - 1;
-            int pos = i;
+            int left = 0, right = i - 1, pos = i;
 
             while (left <= right) {
                 int mid = left + (right - left) / 2;
@@ -181,14 +172,56 @@ public class SortUtil {
             if (i != pos) {
                 for (int j = i; j > pos; j--)
                     arr[j] = arr[j - 1];
-
                 arr[pos] = key;
             }
         }
     }
 
-    public static void cycleSort(int[] arr) {
+    // Sorting with minimal writes
+    public static <T extends Comparable<T>> void cycleSort(T[] arr) {
+        if (arr == null || arr.length <= 1) return;
 
+        int n = arr.length;
+
+        for (int cycleStart = 0; cycleStart < n - 1; cycleStart++) {
+            T item = arr[cycleStart];
+            int pos = cycleStart;
+
+            for (int i = cycleStart + 1; i < n; i++) {
+                if (arr[i].compareTo(item) < 0)
+                    pos++;
+            }
+
+            if (pos == cycleStart)
+                continue;
+
+            while (item.equals(arr[pos]))
+                pos++;
+
+            if (pos != cycleStart) {
+                T temp = item;
+                item = arr[pos];
+                arr[pos] = temp;
+            }
+
+            while (pos != cycleStart) {
+                pos = cycleStart;
+
+                for (int i = cycleStart + 1; i < n; i++) {
+                    if (arr[i].compareTo(item) < 0)
+                        pos++;
+                }
+
+                while (item.equals(arr[pos]))
+                    pos++;
+
+                if (!item.equals(arr[pos])) {
+                    T temp = item;
+                    item = arr[pos];
+                    arr[pos] = temp;
+                }
+            }
+        }
     }
 
     public static void shellSort(int[] arr) {
