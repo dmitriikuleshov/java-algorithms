@@ -9,6 +9,10 @@ public class InsertionSort<T extends Comparable<T>> extends AbstractSort<T> {
     @Override
     public void sort() {
         if (isEmptyOrSingleElement()) return;
+        insertionSort();
+    }
+
+    private void insertionSort() {
         int n = getLength();
 
         for (int i = 1; i < n; i++) {

@@ -9,6 +9,10 @@ public class SelectionSort<T extends Comparable<T>> extends AbstractSort<T> {
     @Override
     public void sort() {
         if (isEmptyOrSingleElement()) return;
+        selectionSort();
+    }
+
+    private void selectionSort() {
         int n = getLength();
 
 

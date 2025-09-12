@@ -9,6 +9,10 @@ public class ShellSort<T extends Comparable<T>> extends AbstractSort<T> {
     @Override
     public void sort() {
         if (isEmptyOrSingleElement()) return;
+        shellSort();
+    }
+
+    private void shellSort() {
         int n = getLength();
 
         for (int gap = n / 2; gap > 0; gap /= 2) {

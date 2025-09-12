@@ -9,6 +9,10 @@ public class InsertionSortWithBinarySearch<T extends Comparable<T>> extends Abst
     @Override
     public void sort() {
         if (isEmptyOrSingleElement()) return;
+        insertionSortWithBinarySearch();
+    }
+
+    private void insertionSortWithBinarySearch() {
         int n = getLength();
 
         for (int i = 1; i < n; i++) {

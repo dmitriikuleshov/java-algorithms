@@ -96,6 +96,14 @@ public class SortUtilTest<T extends Comparable<T>> {
 
     @ParameterizedTest
     @MethodSource("sortTestData")
+    public void testDualPivotQuickSort(T[] input, T[] expected) {
+        T[] arr = input.clone(); // Clone to avoid modifying original test data
+        new DualPivotQuickSort<>(arr).sort();
+        assertArrayEquals(expected, arr);
+    }
+
+    @ParameterizedTest
+    @MethodSource("sortTestData")
     public void testIterativeQuickSort(T[] input, T[] expected) {
         T[] arr = input.clone(); // Clone to avoid modifying original test data
         new IterativeQuickSort<>(arr).sort();
@@ -109,69 +117,4 @@ public class SortUtilTest<T extends Comparable<T>> {
         new MergeSort<>(arr).sort();
         assertArrayEquals(expected, arr);
     }
-
-
-//    @ParameterizedTest
-//    @MethodSource("sortTestData")
-//    public <T extends Comparable<T>> void testShakerSort(T[] input, T[] expected) {
-//        T[] arr = input.clone(); // Clone to avoid modifying original test data
-//        SortUtil.shakerSort(arr);
-//        assertArrayEquals(expected, arr);
-//    }
-//
-//    @ParameterizedTest
-//    @MethodSource("sortTestData")
-//    public <T extends Comparable<T>> void testSelectionSort(T[] input, T[] expected) {
-//        T[] arr = input.clone(); // Clone to avoid modifying original test data
-//        SortUtil.selectionSort(arr);
-//        assertArrayEquals(expected, arr);
-//    }
-//
-//    @ParameterizedTest
-//    @MethodSource("sortTestData")
-//    public <T extends Comparable<T>> void testSelectionOptimizedSort(T[] input, T[] expected) {
-//        T[] arr = input.clone(); // Clone to avoid modifying original test data
-//        SortUtil.selectionOptimizedSort(arr);
-//        assertArrayEquals(expected, arr);
-//    }
-//
-//    @ParameterizedTest
-//    @MethodSource("sortTestData")
-//    public <T extends Comparable<T>> void testInsertionOptimizedSort(T[] input, T[] expected) {
-//        T[] arr = input.clone(); // Clone to avoid modifying original test data
-//        SortUtil.insertionSort(arr);
-//        assertArrayEquals(expected, arr);
-//    }
-//
-//    @ParameterizedTest
-//    @MethodSource("sortTestData")
-//    public <T extends Comparable<T>> void testInsertionBinaryOptimizedSort(T[] input, T[] expected) {
-//        T[] arr = input.clone(); // Clone to avoid modifying original test data
-//        SortUtil.insertionBinarySort(arr);
-//        assertArrayEquals(expected, arr);
-//    }
-//
-//    @ParameterizedTest
-//    @MethodSource("sortTestData")
-//    public <T extends Comparable<T>> void testCycleSort(T[] input, T[] expected) {
-//        T[] arr = input.clone(); // Clone to avoid modifying original test data
-//        SortUtil.cycleSort(arr);
-//        assertArrayEquals(expected, arr);
-//    }
-//
-//    @ParameterizedTest
-//    @MethodSource("sortTestData")
-//    public <T extends Comparable<T>> void testShellSort(T[] input, T[] expected) {
-//        T[] arr = input.clone(); // Clone to avoid modifying original test data
-//        SortUtil.shellSort(arr);
-//        assertArrayEquals(expected, arr);
-//    }
-//
-//    @ParameterizedTest
-//    @MethodSource("sortTestData")
-//    public <T extends Comparable<T>> void testShellSortRecursive(T[] input, T[] expected) {
-//        T[] arr = input.clone(); // Clone to avoid modifying original test data
-//        SortUtil.shellSortRecursive(arr);
-//        assertArrayEquals(expected, arr);
-//    }
 }

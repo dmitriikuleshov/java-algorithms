@@ -9,6 +9,10 @@ public class BubbleSort<T extends Comparable<T>> extends AbstractSort<T> {
     @Override
     public void sort() {
         if (isEmptyOrSingleElement()) return;
+        bubbleSort();
+    }
+
+    private void bubbleSort() {
         int n = getLength();
 
         boolean swapped;

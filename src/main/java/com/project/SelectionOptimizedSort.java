@@ -9,6 +9,10 @@ public class SelectionOptimizedSort<T extends Comparable<T>> extends AbstractSor
     @Override
     public void sort() {
         if (isEmptyOrSingleElement()) return;
+        selectionOptimizedSort();
+    }
+
+    private void selectionOptimizedSort() {
         int n = getLength();
 
         int left = 0, right = n - 1;

@@ -9,6 +9,11 @@ public class ShakerSort<T extends Comparable<T>> extends AbstractSort<T> {
     @Override
     public void sort() {
         if (isEmptyOrSingleElement()) return;
+        shakerSort();
+
+    }
+
+    private void shakerSort() {
         int n = getLength();
 
         int left = 0, right = n - 1;

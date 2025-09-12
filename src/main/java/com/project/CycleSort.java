@@ -9,6 +9,10 @@ public class CycleSort<T extends Comparable<T>> extends AbstractSort<T> {
     @Override
     public void sort() {
         if (isEmptyOrSingleElement()) return;
+        cycleSort();
+    }
+
+    private void cycleSort() {
         int n = getLength();
 
         for (int cycleStart = 0; cycleStart < n - 1; cycleStart++) {
