@@ -1,20 +1,15 @@
 package com.project;
 
 
-public class InsertionSortWithBinarySearch<T extends Comparable<T>> implements Sort {
-    ArrayUtils<T> arrayUtils;
-    private final T[] arr;
-    private final int n;
-
+public class InsertionSortWithBinarySearch<T extends Comparable<T>> extends AbstractSort<T> {
     public InsertionSortWithBinarySearch(T[] array) {
-        arr = array;
-        n = arr.length;
-        arrayUtils = new ArrayUtils<>(arr);
+        super(array);
     }
 
     @Override
     public void sort() {
-        if (arrayUtils.isEmptyOrSingleElement()) return;
+        if (isEmptyOrSingleElement()) return;
+        int n = getLength();
 
         for (int i = 1; i < n; i++) {
             T key = arr[i];

@@ -1,20 +1,15 @@
 package com.project;
 
 
-public class ShakerSort<T extends Comparable<T>> implements Sort {
-    ArrayUtils<T> arrayUtils;
-    private final T[] arr;
-    private final int n;
-
+public class ShakerSort<T extends Comparable<T>> extends AbstractSort<T> {
     public ShakerSort(T[] array) {
-        arr = array;
-        n = arr.length;
-        arrayUtils = new ArrayUtils<>(arr);
+        super(array);
     }
 
     @Override
     public void sort() {
-        if (arrayUtils.isEmptyOrSingleElement()) return;
+        if (isEmptyOrSingleElement()) return;
+        int n = getLength();
 
         int left = 0, right = n - 1;
         boolean swapped = true;
@@ -22,7 +17,7 @@ public class ShakerSort<T extends Comparable<T>> implements Sort {
             swapped = false;
             for (int j = left; j < right; j++) {
                 if (arr[j].compareTo(arr[j + 1]) > 0) {
-                    arrayUtils.swap(j, j + 1);
+                    swap(j, j + 1);
                     swapped = true;
                 }
 
@@ -30,7 +25,7 @@ public class ShakerSort<T extends Comparable<T>> implements Sort {
             right--;
             for (int j = right; j > left; j--) {
                 if (arr[j].compareTo(arr[j - 1]) < 0) {
-                    arrayUtils.swap(j, j - 1);
+                    swap(j, j - 1);
                     swapped = true;
                 }
             }

@@ -1,19 +1,15 @@
 package com.project;
 
-public class CycleSort<T extends Comparable<T>> implements Sort {
-    ArrayUtils<T> arrayUtils;
-    private final T[] arr;
-    private final int n;
+public class CycleSort<T extends Comparable<T>> extends AbstractSort<T> {
 
     public CycleSort(T[] array) {
-        arr = array;
-        n = arr.length;
-        arrayUtils = new ArrayUtils<>(arr);
+        super(array);
     }
 
     @Override
     public void sort() {
-        if (arrayUtils.isEmptyOrSingleElement()) return;
+        if (isEmptyOrSingleElement()) return;
+        int n = getLength();
 
         for (int cycleStart = 0; cycleStart < n - 1; cycleStart++) {
             T item = arr[cycleStart];

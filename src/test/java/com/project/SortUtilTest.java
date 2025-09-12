@@ -86,6 +86,31 @@ public class SortUtilTest<T extends Comparable<T>> {
         assertArrayEquals(expected, arr);
     }
 
+    @ParameterizedTest
+    @MethodSource("sortTestData")
+    public void testQuickSort(T[] input, T[] expected) {
+        T[] arr = input.clone(); // Clone to avoid modifying original test data
+        new QuickSort<>(arr).sort();
+        assertArrayEquals(expected, arr);
+    }
+
+    @ParameterizedTest
+    @MethodSource("sortTestData")
+    public void testIterativeQuickSort(T[] input, T[] expected) {
+        T[] arr = input.clone(); // Clone to avoid modifying original test data
+        new IterativeQuickSort<>(arr).sort();
+        assertArrayEquals(expected, arr);
+    }
+
+    @ParameterizedTest
+    @MethodSource("sortTestData")
+    public void testMergeSort(T[] input, T[] expected) {
+        T[] arr = input.clone(); // Clone to avoid modifying original test data
+        new MergeSort<>(arr).sort();
+        assertArrayEquals(expected, arr);
+    }
+
+
 //    @ParameterizedTest
 //    @MethodSource("sortTestData")
 //    public <T extends Comparable<T>> void testShakerSort(T[] input, T[] expected) {

@@ -1,20 +1,15 @@
 package com.project;
 
 
-public class SelectionSort<T extends Comparable<T>> implements Sort {
-    ArrayUtils<T> arrayUtils;
-    private final T[] arr;
-    private final int n;
-
+public class SelectionSort<T extends Comparable<T>> extends AbstractSort<T> {
     public SelectionSort(T[] array) {
-        arr = array;
-        n = arr.length;
-        arrayUtils = new ArrayUtils<>(arr);
+        super(array);
     }
 
     @Override
     public void sort() {
-        if (arrayUtils.isEmptyOrSingleElement()) return;
+        if (isEmptyOrSingleElement()) return;
+        int n = getLength();
 
 
         for (int i = 0; i < n; i++) {
@@ -25,7 +20,7 @@ public class SelectionSort<T extends Comparable<T>> implements Sort {
                 }
             }
             if (minIndex != i)
-                arrayUtils.swap(i, minIndex);
+                swap(i, minIndex);
         }
     }
 }

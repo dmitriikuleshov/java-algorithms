@@ -1,19 +1,15 @@
 package com.project;
 
-public class ShellSort<T extends Comparable<T>> implements Sort {
-    ArrayUtils<T> arrayUtils;
-    private final T[] arr;
-    private final int n;
+public class ShellSort<T extends Comparable<T>> extends AbstractSort<T> {
 
     public ShellSort(T[] array) {
-        arr = array;
-        n = arr.length;
-        arrayUtils = new ArrayUtils<>(arr);
+        super(array);
     }
 
     @Override
     public void sort() {
-        if (arrayUtils.isEmptyOrSingleElement()) return;
+        if (isEmptyOrSingleElement()) return;
+        int n = getLength();
 
         for (int gap = n / 2; gap > 0; gap /= 2) {
             for (int i = gap; i < n; i++) {
