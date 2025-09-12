@@ -1,4 +1,4 @@
-package com.project;
+package com.project.sorts;
 
 public class DualPivotQuickSort<T extends Comparable<T>> extends AbstractSort<T> {
     public record Pivot(int left, int right) {}

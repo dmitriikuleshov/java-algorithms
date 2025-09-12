@@ -1,7 +1,6 @@
-package com.project;
-import javax.swing.text.html.Option;
+package com.project.sorts;
+
 import java.util.Arrays;
-import java.util.Optional;
 
 public class MergeSort<T extends Comparable<T>> extends AbstractSort<T> {
 

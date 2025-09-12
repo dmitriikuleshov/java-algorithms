@@ -1,4 +1,4 @@
-package com.project;
+package com.project.sorts;
 
 public class QuickSort<T extends Comparable<T>> extends AbstractSort<T> {
 

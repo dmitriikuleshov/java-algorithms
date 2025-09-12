@@ -1,4 +1,4 @@
-package com.project;
+package com.project.sorts;
 
 public abstract class AbstractSort<T extends Comparable<T>> {
     protected T[] arr;

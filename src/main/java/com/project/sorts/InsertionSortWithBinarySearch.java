@@ -1,4 +1,4 @@
-package com.project;
+package com.project.sorts;
 
 
 public class InsertionSortWithBinarySearch<T extends Comparable<T>> extends AbstractSort<T> {

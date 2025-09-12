@@ -1,4 +1,4 @@
-package com.project;
+package com.project.sorts;
 
 import java.util.Stack;
 
