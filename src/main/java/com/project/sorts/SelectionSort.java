@@ -14,9 +14,7 @@ public class SelectionSort<T extends Comparable<T>> extends AbstractSort<T> {
 
     private void selectionSort() {
         int n = getLength();
-
-
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n - 1; i++) {
             int minIndex = i;
             for (int j = i + 1; j < n; j++) {
                 if (arr[j].compareTo(arr[minIndex]) < 0) {

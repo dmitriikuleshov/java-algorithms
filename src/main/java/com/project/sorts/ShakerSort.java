@@ -14,9 +14,7 @@ public class ShakerSort<T extends Comparable<T>> extends AbstractSort<T> {
     }
 
     private void shakerSort() {
-        int n = getLength();
-
-        int left = 0, right = n - 1;
+        int left = 0, right = getLength() - 1;
         boolean swapped = true;
         while (left <= right && swapped) {
             swapped = false;
