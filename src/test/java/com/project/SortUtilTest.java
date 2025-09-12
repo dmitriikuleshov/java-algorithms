@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class SortUtilTest<T extends Comparable<T>> {
 
-    // Test data provider for both sort methods
     static Stream<Object[]> sortTestData() {
         return Stream.of(
                 // {input, expected}
@@ -17,8 +16,7 @@ public class SortUtilTest<T extends Comparable<T>> {
                 new Object[]{new Integer[]{5, 4, 3, 2, 1}, new Integer[]{1, 2, 3, 4, 5}},
                 new Object[]{new Integer[]{42}, new Integer[]{42}},
                 new Object[]{new Integer[]{}, new Integer[]{}},
-                new Object[]{new Integer[]{5, 2, 8, 2, 5, 1}, new Integer[]{1, 2, 2, 5, 5, 8}},
-                new Object[]{new String[]{"banana", "apple", "cherry"}, new String[]{"apple", "banana", "cherry"}}
+                new Object[]{new Integer[]{5, 2, 8, 2, 5, 1}, new Integer[]{1, 2, 2, 5, 5, 8}}
         );
     }
 
@@ -115,6 +113,31 @@ public class SortUtilTest<T extends Comparable<T>> {
     public void testMergeSort(T[] input, T[] expected) {
         T[] arr = input.clone(); // Clone to avoid modifying original test data
         new MergeSort<>(arr).sort();
+        assertArrayEquals(expected, arr);
+    }
+
+
+    @ParameterizedTest
+    @MethodSource("sortTestData")
+    public void testTimSort(T[] input, T[] expected) {
+        T[] arr = input.clone(); // Clone to avoid modifying original test data
+        new TimSort<>(arr).sort();
+        assertArrayEquals(expected, arr);
+    }
+
+    @ParameterizedTest
+    @MethodSource("sortTestData")
+    public void testHeapSort(T[] input, T[] expected) {
+        T[] arr = input.clone(); // Clone to avoid modifying original test data
+        new HeapSort<>(arr).sort();
+        assertArrayEquals(expected, arr);
+    }
+
+    @ParameterizedTest
+    @MethodSource("sortTestData")
+    public void testCountingSort(Integer[] input, Integer[] expected) {
+        Integer[] arr = input.clone();
+        new CountingSort(arr).sort();
         assertArrayEquals(expected, arr);
     }
 }

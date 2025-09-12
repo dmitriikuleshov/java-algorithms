@@ -8,7 +8,7 @@ public class ArrayUtils<T> {
         this.array = array;
     }
 
-    public void swap(int index1, int index2) {
+    public void swap(int index1, int index2) throws IllegalArgumentException {
         if (array == null || index1 < 0 || index1 >= array.length ||
         index2 < 0 || index2 >= array.length) {
             throw new IllegalArgumentException("Invalid indices or null array");

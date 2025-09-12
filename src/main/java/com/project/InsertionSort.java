@@ -8,17 +8,20 @@ public class InsertionSort<T extends Comparable<T>> extends AbstractSort<T> {
 
     @Override
     public void sort() {
-        if (isEmptyOrSingleElement()) return;
-        insertionSort();
+        sort(0, getLength() - 1);
     }
 
-    private void insertionSort() {
-        int n = getLength();
 
-        for (int i = 1; i < n; i++) {
+    public void sort(int left, int right) {
+        if (isEmptyOrSingleElement()) return;
+        insertionSort(left, right);
+    }
+
+    private void insertionSort(int left, int right) {
+        for (int i = left + 1; i <= right; i++) {
             T key = arr[i];
             int j = i - 1;
-            while (j >= 0 && arr[j].compareTo(key) > 0) {
+            while (j >= left && arr[j].compareTo(key) > 0) {
                 arr[j + 1] = arr[j];
                 j--;
             }
